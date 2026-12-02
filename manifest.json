@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Hyperactive Pro Time Enhancer",
-  "version": "4.7.22",
+  "version": "4.7.23",
   "description": "Pulse. Kayda max dakika yazılır; sadece sınırlı kayıtlar sırayla durup başlar.",
   "permissions": ["storage", "activeTab", "scripting"],
   "content_scripts": [
@@ -13,6 +13,11 @@
         "workload-warn.js",
         "is-takibi-frame.js"
       ]
+    },
+    {
+      "matches": ["https://lively-fox-557729.netlify.app/*"],
+      "js": ["is-takibi-theme.js"],
+      "run_at": "document_start"
     }
   ],
   "icons": {

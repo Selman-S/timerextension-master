@@ -24,6 +24,10 @@
         background: #fff;
         overflow: hidden;
       }
+      body.dark-layout #${FRAME_ID} {
+        border-top-color: #414561;
+        background: #21262a;
+      }
     `;
     document.head.appendChild(style);
   };
@@ -54,7 +58,22 @@
     } else if (frame.parentNode !== card) {
       card.appendChild(frame);
     }
-    if (frame.getAttribute('src') !== pageUrl) frame.src = pageUrl;
+    const src = themedUrl();
+    if (frame.getAttribute('src') !== src) frame.src = src;
+  };
+
+  // Pass the timesheet theme into the embedded page so it can restyle itself
+  const isDark = () => document.body?.classList.contains('dark-layout');
+
+  const themedUrl = () => {
+    try {
+      const url = new URL(pageUrl);
+      if (isDark()) url.searchParams.set('theme', 'dark');
+      else url.searchParams.delete('theme');
+      return url.toString();
+    } catch {
+      return pageUrl;
+    }
   };
 
   const applyUrl = (value) => {

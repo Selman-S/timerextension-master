@@ -142,8 +142,12 @@
         --mp-bg: #fafaf9;
         --mp-card: #ffffff;
         --mp-accent: #0f766e;
+        --mp-now: #0f766e;
+        --mp-prev: #1d4ed8;
+        --mp-avg: #6d28d9;
         --mp-up: #15803d;
         --mp-down: #b45309;
+        --mp-ring: #ffffff;
         font-family: "Segoe UI", "IBM Plex Sans", system-ui, sans-serif;
         background: var(--mp-card);
         border: 1px solid var(--mp-line);
@@ -151,6 +155,20 @@
         padding: 8px 12px;
         margin: 0 0 10px;
         box-shadow: 0 1px 0 rgba(28, 25, 23, 0.04);
+      }
+      body.dark-layout #${PANEL_ID} {
+        --mp-ink: #ebeefd;
+        --mp-muted: #b4b7bd;
+        --mp-line: #414561;
+        --mp-bg: #2a3036;
+        --mp-card: #21262a;
+        --mp-now: #2dd4bf;
+        --mp-prev: #93c5fd;
+        --mp-avg: #d8b4fe;
+        --mp-up: #4ade80;
+        --mp-down: #fbbf24;
+        --mp-ring: #21262a;
+        box-shadow: none;
       }
       #${PANEL_ID} .mp-head,
       #${PANEL_ID} .mp-line {
@@ -209,11 +227,11 @@
         font-weight: 700;
       }
       #${PANEL_ID} .mp-stat.is-now,
-      #${PANEL_ID} .mp-stat.is-now strong { color: #0f766e; }
+      #${PANEL_ID} .mp-stat.is-now strong { color: var(--mp-now); }
       #${PANEL_ID} .mp-stat.is-prev,
-      #${PANEL_ID} .mp-stat.is-prev strong { color: #1d4ed8; }
+      #${PANEL_ID} .mp-stat.is-prev strong { color: var(--mp-prev); }
       #${PANEL_ID} .mp-stat.is-avg,
-      #${PANEL_ID} .mp-stat.is-avg strong { color: #6d28d9; }
+      #${PANEL_ID} .mp-stat.is-avg strong { color: var(--mp-avg); }
       #${PANEL_ID} .mp-stat.is-up,
       #${PANEL_ID} .mp-stat.is-up strong { color: var(--mp-up); }
       #${PANEL_ID} .mp-stat.is-down,
@@ -425,9 +443,9 @@
       const val = (maxY / gridCount) * g;
       const y = yAt(val);
       grid.push(`
-        <line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}"
-          stroke="#e7e5e4" stroke-width="1" />
-        <text x="${padL - 6}" y="${y + 3}" text-anchor="end" fill="#a8a29e" font-size="9">${Math.round(val)}</text>
+        <line class="mp-grid" x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}"
+          stroke="var(--mp-line)" stroke-width="1" />
+        <text x="${padL - 6}" y="${y + 3}" text-anchor="end" fill="var(--mp-muted)" font-size="9">${Math.round(val)}</text>
       `);
     }
 
@@ -437,7 +455,7 @@
         const x = xAt(i);
         const isCurrent = i === lastIdx;
         return `<text x="${x}" y="${h - 8}" text-anchor="middle"
-          fill="${isCurrent ? '#0f766e' : '#78716c'}"
+          fill="${isCurrent ? 'var(--mp-accent)' : 'var(--mp-muted)'}"
           font-size="9" font-weight="${isCurrent ? '700' : '400'}">${m.label}</text>`;
       })
       .join('');
@@ -448,7 +466,7 @@
         const x = xAt(i);
         const y = Math.max(padT + 10, yAt(v) - 8);
         const isCurrent = i === lastIdx;
-        const fill = isCurrent ? '#0f766e' : '#1c1917';
+        const fill = isCurrent ? 'var(--mp-accent)' : 'var(--mp-ink)';
         return `<text x="${x}" y="${y}" text-anchor="middle" fill="${fill}"
           font-size="9" font-weight="650">${v}</text>`;
       })
@@ -458,12 +476,12 @@
       .map((v, i) => {
         const isCurrent = i === lastIdx;
         if (isCurrent) {
-          return `<circle cx="${xAt(i)}" cy="${yAt(v)}" r="5" fill="#fff" stroke="#0f766e" stroke-width="2.25"/>
+          return `<circle cx="${xAt(i)}" cy="${yAt(v)}" r="5" fill="var(--mp-ring)" stroke="#0f766e" stroke-width="2.25"/>
             <circle cx="${xAt(i)}" cy="${yAt(v)}" r="2" fill="#0f766e"/>`;
         }
         const above = v >= avgH;
         const fill = above ? '#0f766e' : '#b45309';
-        return `<circle cx="${xAt(i)}" cy="${yAt(v)}" r="3.25" fill="${fill}" stroke="#fff" stroke-width="1.5"/>`;
+        return `<circle cx="${xAt(i)}" cy="${yAt(v)}" r="3.25" fill="${fill}" stroke="var(--mp-ring)" stroke-width="1.5"/>`;
       })
       .join('');
 
@@ -477,8 +495,8 @@
         </defs>
         ${grid.join('')}
         <line x1="${padL}" y1="${avgY}" x2="${padL + plotW}" y2="${avgY}"
-          stroke="#78716c" stroke-width="1.4" stroke-dasharray="5 4" />
-        <text x="${padL + plotW + 4}" y="${avgY + 3}" fill="#78716c" font-size="9">ort ${avgH}</text>
+          stroke="var(--mp-muted)" stroke-width="1.4" stroke-dasharray="5 4" />
+        <text x="${padL + plotW + 4}" y="${avgY + 3}" fill="var(--mp-muted)" font-size="9">ort ${avgH}</text>
         <path d="${areaPath}" fill="url(#mpFill)" stroke="none" />
         <path d="${linePath}" fill="none" stroke="#0f766e" stroke-width="2.4"
           stroke-linejoin="round" stroke-linecap="round" />
