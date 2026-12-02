@@ -5,7 +5,7 @@
   <style>
     body {
       font-family: system-ui, sans-serif;
-      min-width: 240px;
+      min-width: 280px;
       margin: 0;
       padding: 14px 16px;
       font-size: 13px;
@@ -16,14 +16,46 @@
       font-size: 14px;
     }
     p {
-      margin: 0;
+      margin: 0 0 12px;
       line-height: 1.45;
       color: #555;
+    }
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 650;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px;
+      border: 1px solid #d6d3d1;
+      border-radius: 8px;
+      font: inherit;
+    }
+    button {
+      margin-top: 8px;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      background: #1e1b4b;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+    #is-takibi-status {
+      min-height: 1.2em;
+      margin-top: 8px;
     }
   </style>
 </head>
 <body>
   <h1>Hyperactive Pro Time Enhancer</h1>
   <p>Pulse. Time penceresine max dakika yaz. Sınırı olan kayıt bitince listedeki sonraki sınırlı kayıt başlar.</p>
+  <label for="is-takibi-url">İş takibi adresi</label>
+  <input id="is-takibi-url" type="url" placeholder="https://lively-fox-557729.netlify.app/" />
+  <button id="is-takibi-save" type="button">Kaydet</button>
+  <p id="is-takibi-status"></p>
+  <script src="popup.js"></script>
 </body>
 </html>
